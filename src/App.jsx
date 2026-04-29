@@ -1,43 +1,41 @@
-import { useState } from 'react';
-import logo from './logo.svg';
+import { useRef, useState } from 'react';
 import './App.css';
+import { parseExcel } from './Services/excelParser';
 
 const App = () => {
-  const [count, setCount] = useState(0);
+
+  const [document, setDocument] = useState(null) 
+
+  const fileInputRef=useRef(null);
+
+  const handleFileChange = async (event) => {
+    const file = event.target.files[0];
+     if (file) {
+      console.log("Selected file:", file.name);
+     }
+
+     const data = await parseExcel(file);
+     setDocument(data);
+     console.log(document)
+  }
+
+  const handleButtonClick = () => {
+    fileInputRef.current.click();
+  }
+
+ 
 
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <h1>Vite + React</h1>
-        <p>
-          <button onClick={() => setCount(count => count + 1)}>
-            count is {count}
-          </button>
-        </p>
-        <p>
-          Edit <code>App.jsx</code> and save to test HMR updates.
-        </p>
-        <p>
-          <a
-            className="App-link"
-            href="https://react.dev"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Learn React
-          </a>
-          {' | '}
-          <a
-            className="App-link"
-            href="https://vitejs.dev/guide/features.html"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Vite Docs
-          </a>
-        </p>
-      </header>
+     <button onClick={handleButtonClick} className='custom-upload-btn'>
+        Upload file
+     </button>
+     <input 
+      type='file'
+      ref={fileInputRef}
+      onChange={handleFileChange}
+      style={{display:'none'}}
+     />
     </div>
   );
 };
